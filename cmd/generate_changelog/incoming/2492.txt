@@ -1,3 +1,0 @@
-### PR [#2492](https://github.com/danielmiessler/Fabric/pull/2492) by [JaredStivala](https://github.com/JaredStivala) and [ksylvan](https://github.com/ksylvan): feat(providers): add DropRouter as an OpenAI-compatible provider
-
-- Feat(providers): add DropRouter as an OpenAI-compatible provider
