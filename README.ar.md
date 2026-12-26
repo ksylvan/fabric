@@ -299,6 +299,7 @@ go install github.com/danielmiessler/fabric/cmd/fabric@latest
 - Abacus
 - AIGROW
 - AIML
+- Ainestra Cloud
 - airub
 - AIStupidLevel
 - Anubis Router

@@ -377,6 +377,7 @@ Fabric supports a wide range of AI providers:
 - Abacus
 - AIGROW
 - AIML
+- Ainestra Cloud
 - airub
 - AIStupidLevel
 - Anubis Router
@@ -463,6 +464,8 @@ Fabric supports a wide range of AI providers:
 Run `fabric --setup` to configure your preferred provider(s), or use `fabric --listvendors` to see all available vendors.
 
 For Anubis Router, create an API key at <https://anubisrouter.com/console/keys>, set `ANUBIS_ROUTER_API_KEY`, and select Anubis Router in `fabric --setup`. The base URL is `https://api.anubisrouter.com/v1`, and model names use the `provider/model` format (for example, `anthropic/claude-sonnet-5.5`).
+
+For Ainestra Cloud, create an API key at <https://ainestracloud.com/>, set `AINESTRA_CLOUD_API_KEY`, and select Ainestra Cloud in `fabric --setup`. The base URL is `https://api.ainestracloud.com/v1`, and listed models follow the active API key's group (including `<route_slug>/<model>` IDs for multi-group keys).
 
 ### Per-Pattern Model Mapping
 
