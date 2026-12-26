@@ -1277,6 +1277,6 @@ Made with [contrib.rocks](https://contrib.rocks).
 
 <img src="https://img.shields.io/badge/Sponsor-❤️-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white" alt="Sponsor">
 
-**I spend hundreds of hours a year on open source. If you'd like to help support this project, you can [sponsor me here](https://github.com/sponsors/danielmiessler). 🙏🏼**
+**If you find Fabric useful, please consider supporting its creator, [Daniel Miessler](https://github.com/sponsors/danielmiessler), and its lead maintainer, [Kayvan Sylvan](https://github.com/sponsors/ksylvan), through GitHub Sponsors. 🙏🏼**
 
 </div>
