@@ -1,6 +1,7 @@
 package fsdb
 
 import (
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -161,6 +162,7 @@ func TestGetApplyVariables_InputInPluginValue(t *testing.T) {
 		{"plain input too", "{{plugin:text:lower:{{input}}}}|{{input}}", "Hello", "hello|Hello"},
 		{"input with braces", "{{plugin:text:lower:{{input}}}}", "func F() {}", "func f() {}"},
 		{"input with a token", "{{plugin:text:lower:{{input}}}}", "A}}{{plugin:sys:os}}", "a}}{{plugin:sys:os}}"},
+		{"repeated input", "{{plugin:text:upper:{{input}} - {{input}}}}", "Hello", "HELLO - HELLO"},
 	}
 
 	for _, tt := range tests {
@@ -172,6 +174,15 @@ func TestGetApplyVariables_InputInPluginValue(t *testing.T) {
 			assert.Equal(t, tt.want, result.Pattern)
 		})
 	}
+}
+
+func TestGetApplyVariables_EmptyInputInPluginValue(t *testing.T) {
+	entity, cleanup := setupTestPatternsEntity(t)
+	defer cleanup()
+	createTestPattern(t, entity, "test-pattern", "{{plugin:text:lower:{{input}}}}")
+
+	_, err := entity.GetApplyVariables("test-pattern", nil, "")
+	require.ErrorContains(t, err, fmt.Sprintf(i18n.T("template_text_empty_input"), "lower"))
 }
 
 func TestGetWithoutVariables(t *testing.T) {
