@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.663 (2026-12-26)
+
+### PR [#2460](https://github.com/danielmiessler/Fabric/pull/2460) by [Neaj-Morshad-101](https://github.com/Neaj-Morshad-101) and [ksylvan](https://github.com/ksylvan): fix(lmstudio): return errors sent inside the response stream
+
+- Fabric now shows the errors that LM Studio sends inside a response stream. Before, it reported an empty response or accepted an incomplete reply as complete.
+
 ## v1.4.662 (2026-12-26)
 
 ### PR [#2492](https://github.com/danielmiessler/Fabric/pull/2492) by [JaredStivala](https://github.com/JaredStivala) and [ksylvan](https://github.com/ksylvan): feat(providers): add DropRouter as an OpenAI-compatible provider
