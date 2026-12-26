@@ -1,0 +1,4 @@
+### PR [#2468](https://github.com/danielmiessler/Fabric/pull/2468) by [avirenusurya](https://github.com/avirenusurya) and [ksylvan](https://github.com/ksylvan): fix(anthropic): send the pattern of each session turn to Claude
+
+- Claude models now get the pattern, context, strategy, and language of each turn in a `--session`. Before, Claude got only those of the first turn.
+- Claude on Vertex AI now accepts local image and PDF attachments. It does not accept image or PDF URLs, and Fabric shows an error if you attach one.
