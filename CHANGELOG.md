@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.666 (2026-12-26)
+
+### PR [#2432](https://github.com/danielmiessler/Fabric/pull/2432) by [skssingh-source](https://github.com/skssingh-source) and [ksylvan](https://github.com/ksylvan): fix: pass the user input to template plugins that use {{input}}
+
+- Fabric now replaces `{{input}}` with the user's text before a template plugin runs, just as it does for extensions. For example, `{{plugin:text:lower:{{input}}}}` now returns the input in lowercase instead of an internal placeholder.
+
 ## v1.4.665 (2026-12-26)
 
 ### PR [#2497](https://github.com/danielmiessler/Fabric/pull/2497) by [AthrunChen](https://github.com/AthrunChen): feat(providers): add Ainestra Cloud as an OpenAI-compatible provider
