@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.4.660 (2026-12-26)
+
+### PR [#2495](https://github.com/danielmiessler/Fabric/pull/2495) by [ksylvan](https://github.com/ksylvan): ci: restore and save a release build cache
+
+- Added build cache restoration to the release job, selecting the newest cache that matches the Go version, `go.sum`, and `.goreleaser.yaml`.
+- Wired the restored cache into GoReleaser through `GOCACHE` to speed up release builds.
+- Saved a fresh cache after each build using a key scoped to the workflow run ID, leaving the test job, release arguments, and publishing steps unchanged.
+
+### Direct commits
+
+- Docs: update README sponsor paragraph
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+
 ## v1.4.659 (2026-12-26)
 
 ### PR [#2494](https://github.com/danielmiessler/Fabric/pull/2494) by [ksylvan](https://github.com/ksylvan): ci: seed a release build cache and reuse it on a nearby commit
