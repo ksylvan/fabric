@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.665 (2026-12-26)
+
+### PR [#2497](https://github.com/danielmiessler/Fabric/pull/2497) by [AthrunChen](https://github.com/AthrunChen): feat(providers): add Ainestra Cloud as an OpenAI-compatible provider
+
+- Added Ainestra Cloud as an OpenAI-compatible provider.
+
 ## v1.4.664 (2026-12-26)
 
 ### PR [#2468](https://github.com/danielmiessler/Fabric/pull/2468) by [avirenusurya](https://github.com/avirenusurya) and [ksylvan](https://github.com/ksylvan): fix(anthropic): send the pattern of each session turn to Claude
