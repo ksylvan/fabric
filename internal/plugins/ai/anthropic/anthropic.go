@@ -472,7 +472,7 @@ func ToMessages(msgs []*chat.ChatCompletionMessage) (ret []anthropic.MessagePara
 	// Normalization rules:
 	// - The code puts system content at the start of the next user message.
 	//   A session can have system content for each turn. The code ignores
-	//   system content that is the same as the last one.
+	//   system content that is the same as that of the turn before it.
 	// - Two messages in a row must not have the same role.
 	// - The code ignores empty messages.
 
@@ -489,7 +489,7 @@ func ToMessages(msgs []*chat.ChatCompletionMessage) (ret []anthropic.MessagePara
 		switch msg.Role {
 		case chat.ChatMessageRoleSystem:
 			systemText := messageTextFromParts(msg)
-			if systemText == "" || systemText == lastSystemContent {
+			if systemText == "" {
 				continue
 			}
 			if systemContent != "" {
@@ -502,10 +502,12 @@ func ToMessages(msgs []*chat.ChatCompletionMessage) (ret []anthropic.MessagePara
 			if len(blocks) == 0 {
 				continue
 			}
-			if systemContent != "" {
+			if systemContent != "" && systemContent != lastSystemContent {
 				blocks = prependSystemContentToBlocks(systemContent, blocks)
-				lastSystemContent, systemContent = systemContent, ""
 			}
+			// A turn without system content clears lastSystemContent. Its user
+			// message can contain a different pattern.
+			lastSystemContent, systemContent = systemContent, ""
 			if lastRoleWasUser {
 				// Add a short assistant message between two user messages.
 				// The chatter.go flow does not usually send this sequence.
@@ -516,15 +518,16 @@ func ToMessages(msgs []*chat.ChatCompletionMessage) (ret []anthropic.MessagePara
 		case chat.ChatMessageRoleAssistant:
 			// The system content is not in a message yet. Put it in a new user
 			// message before this assistant message.
-			if systemContent != "" {
+			if systemContent != "" && systemContent != lastSystemContent {
 				anthropicMessages = append(anthropicMessages, anthropic.NewUserMessage(anthropic.NewTextBlock(systemContent)))
 				lastRoleWasUser = true
-				lastSystemContent, systemContent = systemContent, ""
+				lastSystemContent = systemContent
 			} else if !lastRoleWasUser && len(anthropicMessages) > 0 {
 				// Add a short user message between two assistant messages.
 				anthropicMessages = append(anthropicMessages, anthropic.NewUserMessage(anthropic.NewTextBlock("Hi")))
 				lastRoleWasUser = true
 			}
+			systemContent = ""
 			anthropicMessages = append(anthropicMessages, anthropic.NewAssistantMessage(anthropic.NewTextBlock(msg.Content)))
 			lastRoleWasUser = false
 		default:

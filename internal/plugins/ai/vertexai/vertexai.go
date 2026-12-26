@@ -142,14 +142,36 @@ func getMaxTokens(opts *domain.ChatOptions) int64 {
 	return int64(defaultMaxTokens)
 }
 
+// claudeMessages changes chat messages into Claude messages. It returns an error
+// if no messages remain or if an attachment is a remote URL. Claude on Vertex AI
+// accepts only base64 attachments.
+func claudeMessages(msgs []*chat.ChatCompletionMessage) ([]anthropic.MessageParam, error) {
+	messages := anthropicplugin.ToMessages(msgs)
+	if len(messages) == 0 {
+		return nil, errors.New(i18n.T("vertexai_no_valid_messages"))
+	}
+	for _, message := range messages {
+		if message.OfUser == nil {
+			continue
+		}
+		for _, block := range message.OfUser.Content {
+			if (block.OfImage != nil && block.OfImage.Source.OfURL != nil) ||
+				(block.OfDocument != nil && block.OfDocument.Source.OfURL != nil) {
+				return nil, errors.New(i18n.T("vertexai_claude_remote_attachment"))
+			}
+		}
+	}
+	return messages, nil
+}
+
 func (c *Client) sendClaude(ctx context.Context, msgs []*chat.ChatCompletionMessage, opts *domain.ChatOptions) (string, error) {
 	if c.client == nil {
 		return "", errors.New(i18n.T("vertexai_client_not_initialized"))
 	}
 
-	anthropicMessages := anthropicplugin.ToMessages(msgs)
-	if len(anthropicMessages) == 0 {
-		return "", errors.New(i18n.T("vertexai_no_valid_messages"))
+	anthropicMessages, err := claudeMessages(msgs)
+	if err != nil {
+		return "", err
 	}
 
 	params := anthropic.MessageNewParams{
@@ -192,9 +214,9 @@ func (c *Client) sendStreamClaude(ctx context.Context, msgs []*chat.ChatCompleti
 
 	defer close(channel)
 
-	anthropicMessages := anthropicplugin.ToMessages(msgs)
-	if len(anthropicMessages) == 0 {
-		return errors.New(i18n.T("vertexai_no_valid_messages"))
+	anthropicMessages, err := claudeMessages(msgs)
+	if err != nil {
+		return err
 	}
 
 	params := anthropic.MessageNewParams{

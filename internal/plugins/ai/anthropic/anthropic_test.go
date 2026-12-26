@@ -368,6 +368,15 @@ func TestToMessages_SystemContentInSession(t *testing.T) {
 		{"no pattern on the second turn",
 			[]*chat.ChatCompletionMessage{system("A"), user("q1"), assistant("r1"), user("q2")},
 			[]string{"user: A\n\nq1", "assistant: r1", "user: q2"}},
+		{"back to the first pattern after a turn with its pattern in the user message",
+			[]*chat.ChatCompletionMessage{system("A"), user("q1"), assistant("r1"), user("B"), assistant("r2"), system("A"), user("q3")},
+			[]string{"user: A\n\nq1", "assistant: r1", "user: B", "assistant: r2", "user: A\n\nq3"}},
+		{"the same system messages on each turn are sent one time",
+			[]*chat.ChatCompletionMessage{system("A"), system("B"), user("q1"), assistant("r1"), system("A"), system("B"), user("q2")},
+			[]string{"user: A\nB\n\nq1", "assistant: r1", "user: q2"}},
+		{"a system message added on the second turn",
+			[]*chat.ChatCompletionMessage{system("A"), user("q1"), assistant("r1"), system("A"), system("B"), user("q2")},
+			[]string{"user: A\n\nq1", "assistant: r1", "user: A\nB\n\nq2"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
