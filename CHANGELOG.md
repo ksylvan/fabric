@@ -1,5 +1,63 @@
 # Changelog
 
+## v1.4.666 (2026-12-26)
+
+### PR [#2432](https://github.com/danielmiessler/Fabric/pull/2432) by [skssingh-source](https://github.com/skssingh-source) and [ksylvan](https://github.com/ksylvan): fix: pass the user input to template plugins that use {{input}}
+
+- Fabric now replaces `{{input}}` with the user's text before a template plugin runs, just as it does for extensions. For example, `{{plugin:text:lower:{{input}}}}` now returns the input in lowercase instead of an internal placeholder.
+
+## v1.4.665 (2026-12-26)
+
+### PR [#2497](https://github.com/danielmiessler/Fabric/pull/2497) by [AthrunChen](https://github.com/AthrunChen): feat(providers): add Ainestra Cloud as an OpenAI-compatible provider
+
+- Added Ainestra Cloud as an OpenAI-compatible provider.
+
+## v1.4.664 (2026-12-26)
+
+### PR [#2468](https://github.com/danielmiessler/Fabric/pull/2468) by [avirenusurya](https://github.com/avirenusurya) and [ksylvan](https://github.com/ksylvan): fix(anthropic): send the pattern of each session turn to Claude
+
+- Claude models now get the pattern, context, strategy, and language of each turn in a `--session`. Before, Claude got only those of the first turn.
+- Claude on Vertex AI now accepts local image and PDF attachments. It does not accept image or PDF URLs, and Fabric shows an error if you attach one.
+
+## v1.4.663 (2026-12-26)
+
+### PR [#2460](https://github.com/danielmiessler/Fabric/pull/2460) by [Neaj-Morshad-101](https://github.com/Neaj-Morshad-101) and [ksylvan](https://github.com/ksylvan): fix(lmstudio): return errors sent inside the response stream
+
+- Fabric now shows the errors that LM Studio sends inside a response stream. Before, it reported an empty response or accepted an incomplete reply as complete.
+
+## v1.4.662 (2026-12-26)
+
+### PR [#2492](https://github.com/danielmiessler/Fabric/pull/2492) by [JaredStivala](https://github.com/JaredStivala) and [ksylvan](https://github.com/ksylvan): feat(providers): add DropRouter as an OpenAI-compatible provider
+
+- Feat(providers): add DropRouter as an OpenAI-compatible provider
+
+## v1.4.661 (2026-12-26)
+
+### PR [#2493](https://github.com/danielmiessler/Fabric/pull/2493) by [PettingFishV](https://github.com/PettingFishV) and [ksylvan](https://github.com/ksylvan): fix(youtube): keep lines that are said again later in the plain transcript
+
+- Keep lines in the plain `-y` transcript that are said again later in the video. Only a repeat within 10 seconds is dropped, as in the transcript with timestamps.
+
+## v1.4.660 (2026-12-26)
+
+### PR [#2495](https://github.com/danielmiessler/Fabric/pull/2495) by [ksylvan](https://github.com/ksylvan): ci: restore and save a release build cache
+
+- Added build cache restoration to the release job, selecting the newest cache that matches the Go version, `go.sum`, and `.goreleaser.yaml`.
+- Wired the restored cache into GoReleaser through `GOCACHE` to speed up release builds.
+- Saved a fresh cache after each build using a key scoped to the workflow run ID, leaving the test job, release arguments, and publishing steps unchanged.
+
+### Direct commits
+
+- Docs: update README sponsor paragraph
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+
+## v1.4.659 (2026-12-26)
+
+### PR [#2494](https://github.com/danielmiessler/Fabric/pull/2494) by [ksylvan](https://github.com/ksylvan): ci: seed a release build cache and reuse it on a nearby commit
+
+- Added a CI benchmark that runs three jobs for a seed commit and a target commit: the seed job saves a dedicated GOCACHE, the baseline job builds the target using the setup-go cache, and the reuse job restores the seed cache before building the target.
+- Made both target jobs read-only, and added `seed` and `target` inputs that accept commit SHAs.
+- Extended the benchmark report to show per-step times along with total job times.
+
 ## v1.4.658 (2026-12-26)
 
 ### PR [#2491](https://github.com/danielmiessler/Fabric/pull/2491) by [ksylvan](https://github.com/ksylvan): ci: add a manual benchmark for a dedicated release build cache
