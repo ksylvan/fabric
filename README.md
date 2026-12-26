@@ -398,6 +398,7 @@ Fabric supports a wide range of AI providers:
 - DemonRoute
 - DigitalOcean
 - Dory2-Metal
+- DropRouter
 - Eden AI
 - Flatkey
 - Fluence
