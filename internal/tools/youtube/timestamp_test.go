@@ -251,11 +251,21 @@ Yes.
 		t.Fatal(err)
 	}
 
-	got, err := (&YouTube{}).readAndCleanVTTFile(path)
+	yt := &YouTube{}
+
+	got, err := yt.readAndCleanVTTFile(path)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if want := "Are you ready? Yes. And the next one? Yes."; got != want {
 		t.Errorf("transcript = %q, want %q", got, want)
+	}
+
+	timed, err := yt.readAndFormatVTTWithTimestamps(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "[00:00:01] Are you ready?\n[00:00:03] Yes.\n[00:01:00] And the next one?\n[00:01:02] Yes."; timed != want {
+		t.Errorf("transcript with timestamps = %q, want %q", timed, want)
 	}
 }
