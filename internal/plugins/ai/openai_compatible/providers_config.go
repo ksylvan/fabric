@@ -306,6 +306,12 @@ var ProviderMap = map[string]ProviderConfig{
 		BaseURL:             "https://api.aimlapi.com/v1",
 		ImplementsResponses: false,
 	},
+	"Ainestra Cloud": {
+		Name:                "Ainestra Cloud",
+		BaseURL:             "https://api.ainestracloud.com/v1",
+		ImplementsResponses: false,
+		KeyScopedModels:     true,
+	},
 	"airub": {
 		Name:                "airub",
 		BaseURL:             "https://api.airub.ru/v1",
@@ -444,6 +450,11 @@ var ProviderMap = map[string]ProviderConfig{
 	"EmpirioLabs AI": {
 		Name:                "EmpirioLabs AI",
 		BaseURL:             "https://api.empiriolabs.ai/v1",
+		ImplementsResponses: false,
+	},
+	"DropRouter": {
+		Name:                "DropRouter",
+		BaseURL:             "https://droprouter.com/v1",
 		ImplementsResponses: false,
 	},
 	"Flatkey": {

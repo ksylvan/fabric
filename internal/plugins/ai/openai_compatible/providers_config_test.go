@@ -36,6 +36,11 @@ func TestCreateClient(t *testing.T) {
 			exists:   true,
 		},
 		{
+			name:     "Existing provider - Ainestra Cloud",
+			provider: "Ainestra Cloud",
+			exists:   true,
+		},
+		{
 			name:     "Existing provider - Mistral",
 			provider: "Mistral",
 			exists:   true,
@@ -296,6 +301,11 @@ func TestCreateClient(t *testing.T) {
 			exists:   true,
 		},
 		{
+			name:     "Existing provider - DropRouter",
+			provider: "DropRouter",
+			exists:   true,
+		},
+		{
 			name:     "Existing provider - Flatkey",
 			provider: "Flatkey",
 			exists:   true,
@@ -521,6 +531,7 @@ func TestKeyScopedModelsSkipSharedCache(t *testing.T) {
 		name, baseURL string
 		responses     bool
 	}{
+		{"Ainestra Cloud", "https://api.ainestracloud.com/v1", false},
 		{"Anubis Router", "https://api.anubisrouter.com/v1", false},
 		{"Flatkey", "https://router.flatkey.ai/v1", false},
 		{"Kitool", "https://kitool.ai/v1", false},

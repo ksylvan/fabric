@@ -365,6 +365,7 @@ Fabric 支持广泛的 AI 供应商：
 - Abacus
 - AIGROW
 - AIML
+- Ainestra Cloud
 - airub
 - AIStupidLevel
 - Anubis Router
@@ -384,6 +385,7 @@ Fabric 支持广泛的 AI 供应商：
 - DeepSeek
 - DigitalOcean
 - Dory2-Metal
+- DropRouter
 - Eden AI
 - Flatkey
 - Fluence
