@@ -146,7 +146,7 @@ func (c *Client) SendStream(ctx context.Context, msgs []*chat.ChatCompletionMess
 			continue
 		}
 
-		if after, ok := bytes.CutPrefix(line, []byte("data: ")); ok {
+		if after, ok := bytes.CutPrefix(line, []byte("data:")); ok {
 			line = after
 		}
 
@@ -164,7 +164,7 @@ func (c *Client) SendStream(ctx context.Context, msgs []*chat.ChatCompletionMess
 			if detail, ok := failure.(map[string]any); ok && detail["message"] != nil {
 				failure = detail["message"]
 			}
-			return errors.New(fmt.Sprint(failure))
+			return fmt.Errorf("%v", failure)
 		}
 
 		if usage, ok := result["usage"].(map[string]any); ok {
