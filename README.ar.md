@@ -336,6 +336,7 @@ go install github.com/danielmiessler/fabric/cmd/fabric@latest
 - Kitool
 - Kunavo
 - Langdock
+- Lebrel
 - LiteLLM
 - llm.buzz
 - LLMTR

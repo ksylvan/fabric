@@ -1,5 +1,45 @@
 # Changelog
 
+## v1.4.661 (2026-12-26)
+
+### PR [#2493](https://github.com/danielmiessler/Fabric/pull/2493) by [PettingFishV](https://github.com/PettingFishV) and [ksylvan](https://github.com/ksylvan): fix(youtube): keep lines that are said again later in the plain transcript
+
+- Keep lines in the plain `-y` transcript that are said again later in the video. Only a repeat within 10 seconds is dropped, as in the transcript with timestamps.
+
+## v1.4.660 (2026-12-26)
+
+### PR [#2495](https://github.com/danielmiessler/Fabric/pull/2495) by [ksylvan](https://github.com/ksylvan): ci: restore and save a release build cache
+
+- Added build cache restoration to the release job, selecting the newest cache that matches the Go version, `go.sum`, and `.goreleaser.yaml`.
+- Wired the restored cache into GoReleaser through `GOCACHE` to speed up release builds.
+- Saved a fresh cache after each build using a key scoped to the workflow run ID, leaving the test job, release arguments, and publishing steps unchanged.
+
+### Direct commits
+
+- Docs: update README sponsor paragraph
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+
+## v1.4.659 (2026-12-26)
+
+### PR [#2494](https://github.com/danielmiessler/Fabric/pull/2494) by [ksylvan](https://github.com/ksylvan): ci: seed a release build cache and reuse it on a nearby commit
+
+- Added a CI benchmark that runs three jobs for a seed commit and a target commit: the seed job saves a dedicated GOCACHE, the baseline job builds the target using the setup-go cache, and the reuse job restores the seed cache before building the target.
+- Made both target jobs read-only, and added `seed` and `target` inputs that accept commit SHAs.
+- Extended the benchmark report to show per-step times along with total job times.
+
+## v1.4.658 (2026-12-26)
+
+### PR [#2491](https://github.com/danielmiessler/Fabric/pull/2491) by [ksylvan](https://github.com/ksylvan): ci: add a manual benchmark for a dedicated release build cache
+
+- Added a manually triggered CI workflow to benchmark release build caching, comparing the current release cache against cold and warm dedicated GOCACHE runs
+- Built a GoReleaser v2.20.7 snapshot during the benchmark without publishing any artifacts
+
+## v1.4.657 (2026-12-26)
+
+### PR [#2489](https://github.com/danielmiessler/Fabric/pull/2489) by [olivervr3](https://github.com/olivervr3): feat(providers): add Lebrel as an OpenAI-compatible provider
+
+- Feat(providers): add Lebrel as an OpenAI-compatible provider
+
 ## v1.4.656 (2026-12-26)
 
 ### PR [#2488](https://github.com/danielmiessler/Fabric/pull/2488) by [pcaarvalho](https://github.com/pcaarvalho) and [ksylvan](https://github.com/ksylvan): fix(codex): return the error of a failed response without streaming
