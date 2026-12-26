@@ -191,6 +191,11 @@ func TestCreateClient(t *testing.T) {
 			exists:   true,
 		},
 		{
+			name:     "Existing provider - Voight",
+			provider: "Voight",
+			exists:   true,
+		},
+		{
 			name:     "Existing provider - Vuto",
 			provider: "Vuto",
 			exists:   true,

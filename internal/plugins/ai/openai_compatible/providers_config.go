@@ -779,6 +779,11 @@ var ProviderMap = map[string]ProviderConfig{
 		BaseURL:             "https://api.venice.ai/api/v1",
 		ImplementsResponses: false,
 	},
+	"Voight": {
+		Name:                "Voight",
+		BaseURL:             "https://gateway.voight.xyz/v1",
+		ImplementsResponses: false,
+	},
 	"Vuto": {
 		Name:                "Vuto",
 		BaseURL:             "https://vuto.ai/v2",

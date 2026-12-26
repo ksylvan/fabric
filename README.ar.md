@@ -372,6 +372,7 @@ go install github.com/danielmiessler/fabric/cmd/fabric@latest
 - MartLLM
 - UncensoredLabs
 - Venice AI
+- Voight
 - Vuto
 - Wiro
 - WorldRouter
