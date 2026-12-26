@@ -296,6 +296,11 @@ func TestCreateClient(t *testing.T) {
 			exists:   true,
 		},
 		{
+			name:     "Existing provider - DropRouter",
+			provider: "DropRouter",
+			exists:   true,
+		},
+		{
 			name:     "Existing provider - Flatkey",
 			provider: "Flatkey",
 			exists:   true,
