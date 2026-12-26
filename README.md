@@ -454,6 +454,7 @@ Fabric supports a wide range of AI providers:
 - MartLLM
 - UncensoredLabs
 - Venice AI
+- Voight
 - Vuto
 - Wiro
 - WorldRouter

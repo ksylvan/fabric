@@ -437,6 +437,7 @@ Fabric 支持广泛的 AI 供应商：
 - MartLLM
 - UncensoredLabs
 - Venice AI
+- Voight
 - Vuto
 - Wiro
 - WorldRouter

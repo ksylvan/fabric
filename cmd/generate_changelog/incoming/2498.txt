@@ -1,0 +1,3 @@
+### PR [#2498](https://github.com/danielmiessler/Fabric/pull/2498) by [Seenfinity](https://github.com/Seenfinity): feat(providers): add Voight as an OpenAI-compatible provider
+
+- Feat(providers): add Voight as an OpenAI-compatible provider
