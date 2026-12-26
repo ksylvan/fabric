@@ -129,22 +129,24 @@ func TestFilePluginTailLargeLineCount(t *testing.T) {
 // TestFilePluginTailLongLine checks that tail reads a line of more than 64 KB,
 // for example from a JSON lines file, up to a line that fills MaxFileSize.
 func TestFilePluginTailLongLine(t *testing.T) {
-	dir := t.TempDir()
-	oldRoot := fileReadRoot
-	fileReadRoot = dir
-	t.Cleanup(func() { fileReadRoot = oldRoot })
+	t.Chdir(t.TempDir())
 
-	for _, size := range []int{100 * 1024, MaxFileSize - len("first\n")} {
-		long := strings.Repeat("a", size)
-		if err := os.WriteFile(filepath.Join(dir, "long.txt"), []byte("first\n"+long), 0o600); err != nil {
+	long := strings.Repeat("a", 100*1024)
+	full := strings.Repeat("a", MaxFileSize)
+	for _, tc := range []struct{ name, content, want string }{
+		{"long last line", "first\n" + long, long},
+		{"one line of MaxFileSize", full, full},
+		{"long line before the last line", long + "\nlast", "last"},
+	} {
+		if err := os.WriteFile("long.txt", []byte(tc.content), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		got, err := (&FilePlugin{}).Apply("tail", "long.txt|1")
 		if err != nil {
-			t.Fatalf("tail with a line of %d bytes: %v", size, err)
-		}
-		if got != long {
-			t.Errorf("tail with a line of %d bytes gave %d bytes", size, len(got))
+			t.Errorf("%s: %v", tc.name, err)
+		} else if got != tc.want {
+			// Do not print the lines, because they can be 1 MB long.
+			t.Errorf("%s: got %d bytes that are not correct, want %d bytes", tc.name, len(got), len(tc.want))
 		}
 	}
 }
